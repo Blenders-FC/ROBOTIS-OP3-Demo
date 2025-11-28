@@ -11,7 +11,7 @@ find_package(sensor_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(cv_bridge REQUIRED)
 find_package(image_transport REQUIRED)
-find_package(usb_cam 0.8.2 REQUIRED)
+find_package(usb_cam 0.8.1 REQUIRED)
 find_package(OpenCV REQUIRED)
 find_package(Boost REQUIRED COMPONENTS thread)
 find_package(op3_ball_detector_msgs REQUIRED)
@@ -36,6 +36,7 @@ include_directories(
   ${rclcpp_INCLUDE_DIRS}
   ${YAML_CPP_INCLUDE_DIRS}
 )
+include_directories(${cv_bridge_INCLUDE_DIRS})
 
 add_executable(ball_detector_node
   src/ball_detector.cpp
@@ -55,6 +56,7 @@ ament_target_dependencies(ball_detector_node
   op3_ball_detector_msgs
 )
 target_link_libraries(ball_detector_node ${YAML_CPP_LIBRARIES})
+
 
 target_compile_definitions(ball_detector_node PUBLIC "ROS_PACKAGE_NAME=\"${ROS_PACKAGE_NAME}\"")
 
